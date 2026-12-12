@@ -1,0 +1,1 @@
+ALTER TABLE `forward_delivery` ADD `spam_blocked` integer DEFAULT false NOT NULL;

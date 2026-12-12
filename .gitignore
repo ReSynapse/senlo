@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.cloudflare/
+.wrangler/
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
+*.log
+.DS_Store
+
+work/
+coverage/
+
+# Per-installation secrets and local bootstrap material
+.self-host/

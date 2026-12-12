@@ -1,0 +1,48 @@
+{
+  "format": "senlo-source-date-historical-roots-v1",
+  "status": "captured-from-frozen-planner",
+  "oldCommit": "b8bb087856d0735d32d3643f59a9091ef5c18d91",
+  "oldPlannerBlob": "d9b4717e396dbd73fff50eba621a495bed0b98ca",
+  "oldDateBlob": "d796de35ab9485a3cc6ddd2e08c0b4d689a3b1ae",
+  "dependencyLockSha256": "d23265e4955c85d4731d6c643724884f6b537a931ff47aeddc06799eb0c5cfd6",
+  "fixtureModuleSha256": "3fa62a99571e0ce03eab98eea632fd4e0ea85ca6cb2ecc7e601ff2f9fa9c3c69",
+  "fixtureIdentity": "5f24eaf7a9af056ddbfa0a0c432cbe9645d148b50c34bd9ed9c7ad7d6128b2e3",
+  "timezone": "America/Los_Angeles",
+  "nodeVersion": "22.22.3",
+  "roots": {
+    "wide": {
+      "root": {
+        "format": "senlo-source-plan-v2",
+        "source": "eml",
+        "totalCount": 1005,
+        "readyCount": 1004,
+        "rejectedCount": 1,
+        "unrecognizedCount": 1,
+        "sourceFileCount": 1006,
+        "sourceBytes": 35105449,
+        "sourceFilesSha256": "183c3e4304d417a1116843b6f9a6c10cec52d348349afbe7fb77d5afa652f6db",
+        "inventorySha256": "1f017efc40979c08e817e29c3ec794e85618861166ceee8431155e282bb6716f",
+        "mboxDialect": null,
+        "labels": null
+      },
+      "rootSha256": "5947f51baf125a7d48df98884d684035c135a06a6324cd215f0324cac2c66b4d"
+    },
+    "large-mbox": {
+      "root": {
+        "format": "senlo-source-plan-v2",
+        "source": "mbox",
+        "totalCount": 1,
+        "readyCount": 1,
+        "rejectedCount": 0,
+        "unrecognizedCount": 0,
+        "sourceFileCount": 1,
+        "sourceBytes": 34400197,
+        "sourceFilesSha256": "d651e9a7e56f53de8a7c8bd3ecad2c4261576021c8b25fb8779aca15fa2d6588",
+        "inventorySha256": "f00e23885bdf6e9ce20225ab3f68235993a4a0f81008f9d90270111d50d3a848",
+        "mboxDialect": "mboxrd",
+        "labels": null
+      },
+      "rootSha256": "33c28b82d6f536186037c25c800ffacd76f2151ade04e93dd993c35ea248d498"
+    }
+  }
+}

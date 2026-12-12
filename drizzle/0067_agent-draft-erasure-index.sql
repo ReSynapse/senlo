@@ -1,0 +1,1 @@
+CREATE INDEX `agent_draft_operation_mail` ON `agent_draft_operation` (`organization_id`,`mail_id`,`id`);

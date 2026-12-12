@@ -1,0 +1,205 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import", "react", "promise"],
+  "jsPlugins": ["@preact/eslint-plugin-signals"],
+  "categories": { "correctness": "error" },
+  "env": { "builtin": true, "es2024": true },
+  "settings": {
+    "react": { "version": "18", "pragma": "h", "pragmaFrag": "Fragment" }
+  },
+  "rules": {
+    "@preact/signals/no-signal-write-in-computed": "error",
+    "@preact/signals/no-value-after-await": "error",
+    "@preact/signals/no-signal-truthiness": "error",
+    "@preact/signals/no-signal-in-component-body": "error",
+    "@preact/signals/no-conditional-value-read": "error",
+    "@preact/signals/no-useless-computed": "error",
+    "react/react-in-jsx-scope": "off",
+    "react/rules-of-hooks": "off",
+    // React's hook model reads every `signal.value = x` as mutating a prop or
+    // hook result, which is how signals are meant to be written.
+    "react/immutability": "off",
+    "react/purity": "off",
+    "typescript/no-explicit-any": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "preact/hooks",
+            "importNames": ["useState", "useReducer"],
+            "message": "Local state uses signals: useSignal/useComputed, or a model with createModel + useModel. See skills/signals-models/SKILL.md."
+          }
+        ],
+        "patterns": [
+          {
+            "group": ["preact/compat", "preact/compat/**", "react", "react-dom"],
+            "message": "The web app uses preact, preact-iso and @preact/signals directly."
+          }
+        ]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["apps/mobile/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["preact", "preact/**", "preact-iso", "**/web/**", "**/worker/**"],
+                "message": "Native UI uses React Native and shared src/core contracts/models."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      // Shared core: must run unchanged in the browser, the Worker, Node tests
+      // and React Native. Only @preact/signals-core, @tanstack/query-core, zod and its own files.
+      "files": ["src/core/**"],
+      "rules": {
+        // A dependency's `/// <reference lib="dom" />` (samlify via @better-auth/sso)
+        // puts DOM globals into the no-DOM tsconfig, so the type check cannot catch these.
+        "no-restricted-globals": [
+          "error",
+          {
+            "name": "document",
+            "message": "src/core runs in the Worker and React Native too; inject a port for browser APIs."
+          },
+          {
+            "name": "window",
+            "message": "src/core runs in the Worker and React Native too; inject a port for browser APIs."
+          },
+          {
+            "name": "localStorage",
+            "message": "src/core runs in the Worker and React Native too; inject a port for browser APIs."
+          },
+          {
+            "name": "sessionStorage",
+            "message": "src/core runs in the Worker and React Native too; inject a port for browser APIs."
+          }
+        ],
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "preact",
+                  "preact/**",
+                  "preact-iso",
+                  "@preact/signals",
+                  "@preact/signals/**"
+                ],
+                "message": "src/core is UI-framework free. Use @preact/signals-core; bind to UI in src/web (or the Expo app)."
+              },
+              {
+                "group": ["react", "react-native", "react-native/**", "expo", "expo-*"],
+                "message": "src/core is shared by every client; platform code belongs in the app that renders it."
+              },
+              {
+                "group": [
+                  "hono",
+                  "hono/**",
+                  "drizzle-orm",
+                  "drizzle-orm/**",
+                  "better-auth",
+                  "better-auth/**",
+                  "node:*",
+                  "cloudflare:*"
+                ],
+                "message": "src/core cannot depend on server or Node runtime packages. Inject a port (see AuthPort, ApiClient)."
+              },
+              {
+                "group": ["**/web/**", "**/worker/**"],
+                "message": "src/core is imported by web and worker, never the reverse."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/web/**"],
+      "env": { "browser": true },
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "preact/hooks",
+                "importNames": ["useState", "useReducer"],
+                "message": "Local state uses signals: useSignal/useComputed, or a model with createModel + useModel. See skills/signals-models/SKILL.md."
+              }
+            ],
+            "patterns": [
+              {
+                "group": [
+                  "**/worker/**",
+                  "drizzle-orm",
+                  "drizzle-orm/**",
+                  "hono",
+                  "hono/**",
+                  "better-auth",
+                  "better-auth/adapters/**"
+                ],
+                "message": "The browser bundle talks to the Worker only through src/core contracts."
+              },
+              {
+                "group": ["preact/compat", "preact/compat/**", "react", "react-dom"],
+                "message": "The web app uses preact, preact-iso and @preact/signals directly."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/worker/**"],
+      "env": { "worker": true },
+      "rules": {
+        // A dependency's `/// <reference lib="dom" />` (samlify via @better-auth/sso)
+        // puts DOM globals into the no-DOM tsconfig, so the type check cannot catch these.
+        "no-restricted-globals": [
+          "error",
+          { "name": "document", "message": "The Worker has no DOM or browser storage." },
+          { "name": "window", "message": "The Worker has no DOM or browser storage." },
+          { "name": "localStorage", "message": "The Worker has no DOM or browser storage." },
+          { "name": "sessionStorage", "message": "The Worker has no DOM or browser storage." }
+        ],
+        "no-console": ["error", { "allow": [] }],
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "**/web/**",
+                  "preact",
+                  "preact/**",
+                  "@preact/signals",
+                  "@preact/signals/**"
+                ],
+                "message": "Worker code never imports UI code."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/worker/observability/log.ts"],
+      "rules": { "no-console": "off" }
+    },
+    {
+      "files": ["test/**", "scripts/**", "tophat/**", "*.config.ts", "auth.cli.ts"],
+      "env": { "node": true }
+    }
+  ],
+  "ignorePatterns": [".cloudflare/**", "dist/**", "docs/**", "drizzle/**", "work/**"]
+}

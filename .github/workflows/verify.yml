@@ -1,0 +1,233 @@
+name: Verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+  # The plan reads which main commits last passed Verify.
+  actions: read
+# Check PR branches once, and supersede obsolete runs on both PRs and main.
+concurrency:
+  group: verify-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  # Static gates cover every file. The plan picks the test files, browser flows
+  # and mobile check the change can reach (ADR 0264); Workers Builds still runs
+  # the whole default test tier before every deploy.
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      mobile: ${{ steps.plan.outputs.mobile }}
+      test_shards: ${{ steps.plan.outputs.test_shards }}
+      test_files: ${{ steps.plan.outputs.test_files }}
+      tophat_shards: ${{ steps.plan.outputs.tophat_shards }}
+      tophat_planned: ${{ steps.plan.outputs.tophat_planned }}
+      tophat_args: ${{ steps.plan.outputs.tophat_args }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - name: Restore recorded flow reach
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: work/ci/tophat-reach.json
+          key: tophat-reach-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: tophat-reach-
+      - name: Plan the work this change can reach
+        id: plan
+        run: node scripts/ci-plan.mjs plan work/ci/tophat-reach.json
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: npm ci
+      - run: npm run verify -- --checks-only
+        env:
+          CI: "true"
+      - name: Docker-free preview startup and restart
+        run: npm run preview:check
+      - name: Production dependency audit
+        if: ${{ !cancelled() }}
+        run: npm audit --omit=dev
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: verification-timings-checks
+          path: work/verification/
+          retention-days: 14
+
+  # The planned test files, split across one or two bounded runners.
+  # Keep the original per-job deadline; do not skip planned tests to fit it.
+  tests:
+    needs: [checks]
+    if: needs.checks.outputs.test_shards != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: ${{ fromJSON(needs.checks.outputs.test_shards) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: node scripts/ci-test-shard.mjs "${{ matrix.shard }}" "${{ strategy.job-total }}"
+        env:
+          CI: "true"
+          CI_TEST_FILES: ${{ needs.checks.outputs.test_files }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: verification-timings-tests-${{ matrix.shard }}
+          path: work/verification/
+          retention-days: 14
+
+  # Walks the planned tophat flows in Chromium against a local `cf dev` (no cloud
+  # credentials). Each runner starts its own server and walks a disjoint slice.
+  # Reports stay on the runner; only each flow's loaded modules are kept.
+  tophat:
+    needs: [checks]
+    if: needs.checks.outputs.tophat_shards != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: ${{ fromJSON(needs.checks.outputs.tophat_shards) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - name: Resolve Playwright version
+        id: playwright
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Restore Playwright browsers
+        id: playwright-cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ steps.playwright.outputs.version }}
+      - if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+      - if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+      # Saved right after install, so a failing flow still leaves the cache warm.
+      - name: Save Playwright browsers
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ steps.playwright-cache.outputs.cache-primary-key }}
+      - name: Local auth secret
+        run: echo "BETTER_AUTH_SECRET=$(openssl rand -base64 32)" > .dev.vars
+      # Unquoted on purpose: the plan's `--flow-file <path>` pairs, or nothing for every flow.
+      - run: >-
+          npm run tophat -- --fail-fast --evidence failures
+          --shard "${{ matrix.shard }}/${{ strategy.job-total }}"
+          --out work/tophat/ci $TOPHAT_ARGS
+        env:
+          CI: "true"
+          TOPHAT_ARGS: ${{ needs.checks.outputs.tophat_args }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: tophat-reach-${{ matrix.shard }}
+          path: work/tophat/ci/reach.json
+          if-no-files-found: ignore
+          retention-days: 1
+
+  # The mobile app imports src/core unchanged. This typechecks it and bundles
+  # it to prove the app ships exactly one copy of @preact/signals-core and zod
+  # (two copies break reactivity silently). No simulator or device is involved.
+  mobile:
+    needs: [checks]
+    if: needs.checks.outputs.mobile == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: apps/mobile/package-lock.json
+      - run: npm ci
+      - run: npm run check
+
+  # Preserve the required check. Checks must pass; the planned jobs must pass or
+  # be skipped by the plan (they need only checks, so no other skip is possible).
+  # Then record which client modules each passing flow loaded, for later plans.
+  verify:
+    if: always()
+    needs: [checks, mobile, tests, tophat]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        if: needs.tophat.result != 'skipped'
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        if: needs.tophat.result != 'skipped'
+        with:
+          node-version-file: .node-version
+      - name: Restore recorded flow reach
+        if: needs.tophat.result != 'skipped'
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: work/ci/tophat-reach.json
+          key: tophat-reach-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: tophat-reach-
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        if: needs.tophat.result != 'skipped'
+        continue-on-error: true
+        with:
+          pattern: tophat-reach-*
+          path: work/ci/fragments
+      - name: Record flow reach
+        if: needs.tophat.result != 'skipped'
+        continue-on-error: true
+        run: node scripts/ci-plan.mjs merge-reach work/ci/tophat-reach.json work/ci/fragments/*/reach.json
+        env:
+          TOPHAT_PLANNED: ${{ needs.checks.outputs.tophat_planned }}
+      - name: Save recorded flow reach
+        if: needs.tophat.result != 'skipped'
+        continue-on-error: true
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: work/ci/tophat-reach.json
+          key: tophat-reach-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Require every gate to pass
+        if: always()
+        env:
+          CHECKS: ${{ needs.checks.result }}
+          MOBILE: ${{ needs.mobile.result }}
+          TESTS: ${{ needs.tests.result }}
+          TOPHAT: ${{ needs.tophat.result }}
+        run: |
+          test "$CHECKS" = success
+          for result in "$MOBILE" "$TESTS" "$TOPHAT"; do
+            case "$result" in success|skipped) ;; *) exit 1 ;; esac
+          done

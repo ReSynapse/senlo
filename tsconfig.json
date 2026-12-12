@@ -1,0 +1,24 @@
+{
+  // Worker, shared core, tests and tooling. No DOM lib: core code that reaches
+  // for `window` or `document` fails here, and web code is checked separately
+  // in tsconfig.web.json, where Node globals fail instead.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["es2024"],
+    "types": ["node"]
+  },
+  "include": [
+    "src/worker",
+    "src/egress",
+    "src/core",
+    "test",
+    "scripts",
+    "tophat",
+    ".cloudflare/types",
+    "cloudflare.config.ts",
+    "drizzle.config.ts",
+    "auth.cli.ts",
+    "vite.config.ts",
+    "playwright.config.ts"
+  ]
+}

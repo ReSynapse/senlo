@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#070a12" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>%VITE_PRODUCT_NAME%</title>
+    <!-- The stored theme (dark, light or system) applies before first paint (ADR 0257). -->
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/src/web/boot.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <!-- Mirrors BootScreen (src/web/components/Loading.tsx); boot.css animates both. -->
+    <div id="boot" class="boot-stage" aria-hidden="true">
+      <div class="boot-emblem">
+        <span class="boot-aura"></span>
+        <svg
+          class="rs-mark"
+          width="84"
+          height="84"
+          viewBox="0 0 58 58"
+          fill="none"
+          focusable="false"
+        >
+          <defs>
+            <linearGradient
+              id="boot-mark"
+              gradientUnits="userSpaceOnUse"
+              x1="4"
+              y1="6"
+              x2="54"
+              y2="52"
+            >
+              <stop class="from" offset="0" />
+              <stop class="via" offset="0.55" />
+              <stop class="to" offset="1" />
+            </linearGradient>
+          </defs>
+          <g
+            class="rs-mark-lines"
+            stroke="url(#boot-mark)"
+            stroke-width="4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M24 11H44A10 10 0 0 1 44 31H39" pathLength="1" />
+            <path d="M26.5 17L50.4 44.9" pathLength="1" />
+            <path d="M39 31L25.3 44.7" pathLength="1" />
+            <circle cx="20.5" cy="11" r="3.4" />
+            <circle cx="22.6" cy="47.4" r="3.4" />
+            <circle cx="52.8" cy="47.6" r="3.4" />
+            <path
+              class="rs-mark-speed"
+              d="M6 24h0M11 24H22M2.5 31h0M7.5 31H30M7.5 38h0M12.5 38H24"
+              stroke-width="3"
+            />
+          </g>
+          <g class="rs-mark-signal" stroke-width="4" stroke-linecap="round">
+            <path d="M24 11H44A10 10 0 0 1 44 31H39" pathLength="1" />
+            <path d="M26.5 17L50.4 44.9" pathLength="1" />
+            <path d="M39 31L25.3 44.7" pathLength="1" />
+          </g>
+          <circle class="rs-mark-halo" cx="39" cy="31" r="7" />
+          <circle class="rs-mark-core" cx="39" cy="31" r="3.9" />
+        </svg>
+      </div>
+    </div>
+    <script type="module" src="/src/web/main.tsx"></script>
+  </body>
+</html>

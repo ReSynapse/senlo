@@ -1,0 +1,45 @@
+# Static app documents. Worker routes get their headers from
+# src/worker/middleware/security-headers.ts. The app never needs inline script,
+# eval or remote images; it frames only its own sandboxed mail documents
+# (src/worker/mail-html.ts), which carry their own stricter policy.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+# Turnstile pages only (ADR 0155): Cloudflare's challenge script and frame.
+# Keep in step with HUMAN_CHECK_PAGES in src/web/lib/turnstile.ts.
+/sign-up
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'self' https://challenges.cloudflare.com; frame-ancestors 'none'
+/verify-email
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'self' https://challenges.cloudflare.com; frame-ancestors 'none'
+/forgot-password
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'self' https://challenges.cloudflare.com; frame-ancestors 'none'
+
+# Vite names build output by content hash, so a new build never reuses a URL.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The notification service worker (ADR 0223) is revalidated on every check, so a
+# fix reaches installed apps at once. It has no fetch handler and caches nothing.
+/sw.js
+  Cache-Control: no-cache
+
+# A sandboxed frame previews only the mailbox owner's configured logo.
+/signature-logo-preview
+  ! Content-Security-Policy
+  ! X-Frame-Options
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src https:; base-uri 'none'; frame-ancestors 'self'; sandbox allow-scripts
+  X-Frame-Options: SAMEORIGIN
+/signature-logo-preview.html
+  ! Content-Security-Policy
+  ! X-Frame-Options
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src https:; base-uri 'none'; frame-ancestors 'self'; sandbox allow-scripts
+  X-Frame-Options: SAMEORIGIN

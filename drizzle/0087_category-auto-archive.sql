@@ -1,0 +1,1 @@
+ALTER TABLE `mail_category` ADD `auto_archive` integer DEFAULT false NOT NULL;

@@ -1,0 +1,1 @@
+ALTER TABLE `calendar_event_meeting` ADD `reply_round` integer DEFAULT 0 NOT NULL;

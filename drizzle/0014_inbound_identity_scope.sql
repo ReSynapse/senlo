@@ -1,0 +1,2 @@
+DROP INDEX `mail_inbound_id`;--> statement-breakpoint
+CREATE UNIQUE INDEX `mail_inbound_id` ON `mail` (`mailbox_id`,`message_id`,`recipient`) WHERE "mail"."source" != 'import' AND "mail"."origin_folder" = 'inbox' AND "mail"."is_demo" = 0;

@@ -1,0 +1,2 @@
+CREATE UNIQUE INDEX `mailbox_default_org` ON `mailbox` (`organization_id`) WHERE "mailbox"."user_id" IS NOT NULL;--> statement-breakpoint
+CREATE UNIQUE INDEX `order_domain_open` ON `domain_order` (`domain_id`) WHERE "domain_order"."state" IN ('awaiting_payment', 'paid', 'registering', 'registered');

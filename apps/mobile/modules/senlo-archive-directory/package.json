@@ -1,0 +1,13 @@
+{
+  "name": "senlo-archive-directory",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Bounded native archive directory access for senlo",
+  "license": "MIT",
+  "main": "index.ts",
+  "types": "index.ts",
+  "peerDependencies": {
+    "expo": "*",
+    "expo-modules-core": "*"
+  }
+}

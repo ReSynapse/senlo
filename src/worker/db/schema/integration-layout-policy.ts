@@ -1,0 +1,3 @@
+/** Exact reviewed layout constraints; this table stores normal restorable rows. */
+export const INTEGRATION_LAYOUT_TABLE_SQL =
+  'CREATE TABLE `integration_layout` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`organization_id` text NOT NULL,\n\t`user_id` text NOT NULL,\n\t`revision` integer NOT NULL,\n\t`preferences` text NOT NULL,\n\t`updated_at` integer NOT NULL,\n\tFOREIGN KEY (`organization_id`) REFERENCES `organization`(`id`) ON UPDATE no action ON DELETE cascade,\n\tFOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade,\n\tCONSTRAINT "integration_layout_revision" CHECK("integration_layout"."revision" BETWEEN 1 AND 2147483647),\n\tCONSTRAINT "integration_layout_json" CHECK(json_valid("integration_layout"."preferences"))\n)';

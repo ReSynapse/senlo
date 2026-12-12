@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX `original_copy_identity` ON `mail_original` (`mailbox_id`,`copy_key`) WHERE "mail_original"."copy_key" != '';

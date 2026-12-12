@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Signature logo preview</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        background: #101828;
+      }
+      body {
+        display: grid;
+        place-items: center;
+        width: 64px;
+        height: 64px;
+        margin: 0;
+        overflow: hidden;
+        color: #fff;
+        font:
+          11px/1.2 system-ui,
+          sans-serif;
+        text-align: center;
+      }
+      img {
+        width: 56px;
+        height: 56px;
+        object-fit: contain;
+      }
+    </style>
+    <script src="/signature-logo-preview.js" defer></script>
+  </head>
+  <body>
+    <span id="fallback" hidden>Logo unavailable</span>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+CREATE INDEX `mail_rfc_child` ON `mail` (`organization_id`,`mailbox_id`,(CASE WHEN "in_reply_to" ->> '$[#-1]' IS NULL THEN "references" ->> '$[#-1]' ELSE "in_reply_to" ->> '$[#-1]' END));

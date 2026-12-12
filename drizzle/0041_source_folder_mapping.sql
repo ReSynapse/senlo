@@ -1,0 +1,1 @@
+ALTER TABLE `mail_source_job` ADD `folder_mapping` text;

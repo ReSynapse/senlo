@@ -1,0 +1,720 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1791291885956,
+      "tag": "0000_init",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1791567008138,
+      "tag": "0001_cloudmail",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1791567624084,
+      "tag": "0002_domains",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1791568055413,
+      "tag": "0003_invariants",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1791568397098,
+      "tag": "0004_purchase_reservation",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1791572816879,
+      "tag": "0005_mail_origin_folder",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1791574053986,
+      "tag": "0006_calendar_revision",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1791629230351,
+      "tag": "0007_mail_attachments",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1792161025985,
+      "tag": "0008_mail_routing",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1792162817532,
+      "tag": "0009_mail_transfer",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1792163204860,
+      "tag": "0010_import_reading_view",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1792163972593,
+      "tag": "0011_portable_copy_identity",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1792164108884,
+      "tag": "0012_portable_import_files",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1792164945760,
+      "tag": "0013_mail_forwarding",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1792166231135,
+      "tag": "0014_inbound_identity_scope",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "6",
+      "when": 1792168089303,
+      "tag": "0015_mail_recipients_and_threads",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "6",
+      "when": 1792168245917,
+      "tag": "0016_mail_envelope_recipient",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "6",
+      "when": 1792173328692,
+      "tag": "0017_original_mime_provenance",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1792173574058,
+      "tag": "0018_original_ingestion_lifecycle",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1792173936334,
+      "tag": "0019_original_cleanup_lookup",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "6",
+      "when": 1792174912066,
+      "tag": "0020_native_send_attempts",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "6",
+      "when": 1792177076509,
+      "tag": "0021_retained_spam",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "6",
+      "when": 1792177131187,
+      "tag": "0022_quarantine_forward_fence",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "6",
+      "when": 1792184508182,
+      "tag": "0023_notion_tasks",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "6",
+      "when": 1792185818779,
+      "tag": "0024_notion_authorization_context",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "6",
+      "when": 1792233008791,
+      "tag": "0025_portable_object_staging",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "6",
+      "when": 1792264116424,
+      "tag": "0026_portable_snapshot_publication",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "6",
+      "when": 1792264737360,
+      "tag": "0027_stable_portable_copy_identity",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "6",
+      "when": 1792307219969,
+      "tag": "0028_raw_source_journal",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "6",
+      "when": 1792309905493,
+      "tag": "0029_source_item_evidence",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "6",
+      "when": 1792312585670,
+      "tag": "0030_raw_source_publication",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "6",
+      "when": 1792401177058,
+      "tag": "0031_google_calendar_connection",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "6",
+      "when": 1792479762465,
+      "tag": "0032_google_publication_consent",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "6",
+      "when": 1792485649132,
+      "tag": "0033_google_event_operations",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "6",
+      "when": 1792515072184,
+      "tag": "0034_google_event_changes",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "6",
+      "when": 1792515152146,
+      "tag": "0035_google_event_change_retirements",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "6",
+      "when": 1792517662698,
+      "tag": "0036_booking_service_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "6",
+      "when": 1792519709852,
+      "tag": "0037_booking_guest_journals",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "6",
+      "when": 1792519873621,
+      "tag": "0038_booking_notification_identity",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "6",
+      "when": 1792519966356,
+      "tag": "0039_booking_account_snapshot",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "6",
+      "when": 1792522480155,
+      "tag": "0040_booking_management_snapshots",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "6",
+      "when": 1792557760762,
+      "tag": "0041_source_folder_mapping",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "6",
+      "when": 1792603013465,
+      "tag": "0042_import_mapping_declarations",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "6",
+      "when": 1792606100010,
+      "tag": "0043_mapping_source_path_index",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "6",
+      "when": 1792609008667,
+      "tag": "0044_mapping_verification_index",
+      "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "6",
+      "when": 1792612035757,
+      "tag": "0045_mapping_category_guards",
+      "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "6",
+      "when": 1792651211613,
+      "tag": "0046_source_publication_generations",
+      "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "6",
+      "when": 1792692624276,
+      "tag": "0047_source_mapping_execution",
+      "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "6",
+      "when": 1792698723548,
+      "tag": "0048_source_publication_fences",
+      "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "6",
+      "when": 1792784863359,
+      "tag": "0049_atomic_import_registration",
+      "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "6",
+      "when": 1792819240822,
+      "tag": "0050_account_protection",
+      "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "6",
+      "when": 1792819869040,
+      "tag": "0051_credential_authority_revocation",
+      "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "6",
+      "when": 1792829855260,
+      "tag": "0052_agent_draft_staging",
+      "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "6",
+      "when": 1792832443410,
+      "tag": "0050_mail_conversation_parent",
+      "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "6",
+      "when": 1792842678274,
+      "tag": "0054_forward_rule_category",
+      "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "6",
+      "when": 1792846724301,
+      "tag": "0055_inbound_receipt_identity",
+      "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "6",
+      "when": 1792848218688,
+      "tag": "0056_durable_security_admission",
+      "breakpoints": true
+    },
+    {
+      "idx": 57,
+      "version": "6",
+      "when": 1792851273659,
+      "tag": "0057_account_factor_replacement",
+      "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "6",
+      "when": 1792992933792,
+      "tag": "0058_invoice_evidence",
+      "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "6",
+      "when": 1793083778448,
+      "tag": "0059_event_creations",
+      "breakpoints": true
+    },
+    {
+      "idx": 60,
+      "version": "6",
+      "when": 1793177277405,
+      "tag": "0060_public_address_retirement",
+      "breakpoints": true
+    },
+    {
+      "idx": 61,
+      "version": "6",
+      "when": 1793181648909,
+      "tag": "0061_forward_confirmation_budget",
+      "breakpoints": true
+    },
+    {
+      "idx": 62,
+      "version": "6",
+      "when": 1793205323516,
+      "tag": "0062_mail_search_index",
+      "breakpoints": true
+    },
+    {
+      "idx": 63,
+      "version": "6",
+      "when": 1793220927795,
+      "tag": "0063_integration_layout",
+      "breakpoints": true
+    },
+    {
+      "idx": 64,
+      "version": "6",
+      "when": 1793263966441,
+      "tag": "0064_mail_retention",
+      "breakpoints": true
+    },
+    {
+      "idx": 65,
+      "version": "6",
+      "when": 1793306138013,
+      "tag": "0065_human-draft-creations",
+      "breakpoints": true
+    },
+    {
+      "idx": 66,
+      "version": "6",
+      "when": 1793307631607,
+      "tag": "0066_draft-creation-erasure",
+      "breakpoints": true
+    },
+    {
+      "idx": 67,
+      "version": "6",
+      "when": 1793351989508,
+      "tag": "0067_agent-draft-erasure-index",
+      "breakpoints": true
+    },
+    {
+      "idx": 68,
+      "version": "6",
+      "when": 1793377488097,
+      "tag": "0068_workspace_object_key",
+      "breakpoints": true
+    },
+    {
+      "idx": 69,
+      "version": "6",
+      "when": 1793386556236,
+      "tag": "0069_terms-acceptance",
+      "breakpoints": true
+    },
+    {
+      "idx": 70,
+      "version": "6",
+      "when": 1793388480126,
+      "tag": "0070_operator-restrictions",
+      "breakpoints": true
+    },
+    {
+      "idx": 71,
+      "version": "6",
+      "when": 1793390916195,
+      "tag": "0071_object-purge",
+      "breakpoints": true
+    },
+    {
+      "idx": 72,
+      "version": "6",
+      "when": 1793392554633,
+      "tag": "0072_erasure-outbox",
+      "breakpoints": true
+    },
+    {
+      "idx": 73,
+      "version": "6",
+      "when": 1793420865356,
+      "tag": "0073_drive",
+      "breakpoints": true
+    },
+    {
+      "idx": 74,
+      "version": "6",
+      "when": 1793425880399,
+      "tag": "0074_drive-versions",
+      "breakpoints": true
+    },
+    {
+      "idx": 75,
+      "version": "6",
+      "when": 1793428387380,
+      "tag": "0075_batch-guard",
+      "breakpoints": true
+    },
+    {
+      "idx": 76,
+      "version": "6",
+      "when": 1793428799245,
+      "tag": "0076_drop-retired-tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 77,
+      "version": "6",
+      "when": 1793436710074,
+      "tag": "0077_spam-filter",
+      "breakpoints": true
+    },
+    {
+      "idx": 78,
+      "version": "6",
+      "when": 1793439703287,
+      "tag": "0078_workspace-ai",
+      "breakpoints": true
+    },
+    {
+      "idx": 79,
+      "version": "6",
+      "when": 1793441261692,
+      "tag": "0079_chat-usage",
+      "breakpoints": true
+    },
+    {
+      "idx": 80,
+      "version": "6",
+      "when": 1793449745605,
+      "tag": "0080_address-grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 81,
+      "version": "6",
+      "when": 1793451414225,
+      "tag": "0081_category-view",
+      "breakpoints": true
+    },
+    {
+      "idx": 82,
+      "version": "6",
+      "when": 1793456964393,
+      "tag": "0082_perf-indexes",
+      "breakpoints": true
+    },
+    {
+      "idx": 83,
+      "version": "6",
+      "when": 1793469796915,
+      "tag": "0083_category-suggestions",
+      "breakpoints": true
+    },
+    {
+      "idx": 84,
+      "version": "6",
+      "when": 1793481915820,
+      "tag": "0084_storage-usage-indexes",
+      "breakpoints": true
+    },
+    {
+      "idx": 85,
+      "version": "6",
+      "when": 1793492458617,
+      "tag": "0085_drop-google-calendar-and-bookings",
+      "breakpoints": true
+    },
+    {
+      "idx": 86,
+      "version": "6",
+      "when": 1793518462723,
+      "tag": "0086_send-later-snooze",
+      "breakpoints": true
+    },
+    {
+      "idx": 87,
+      "version": "6",
+      "when": 1794382034248,
+      "tag": "0087_category-auto-archive",
+      "breakpoints": true
+    },
+    {
+      "idx": 88,
+      "version": "6",
+      "when": 1794385669397,
+      "tag": "0088_push-subscriptions",
+      "breakpoints": true
+    },
+    {
+      "idx": 89,
+      "version": "6",
+      "when": 1794387852260,
+      "tag": "0089_calendar-reminders",
+      "breakpoints": true
+    },
+    {
+      "idx": 90,
+      "version": "6",
+      "when": 1794388710621,
+      "tag": "0090_mail-filters",
+      "breakpoints": true
+    },
+    {
+      "idx": 91,
+      "version": "6",
+      "when": 1794389157945,
+      "tag": "0091_event-recurrence",
+      "breakpoints": true
+    },
+    {
+      "idx": 92,
+      "version": "6",
+      "when": 1794389685351,
+      "tag": "0092_signatures-auto-reply",
+      "breakpoints": true
+    },
+    {
+      "idx": 93,
+      "version": "6",
+      "when": 1794392414610,
+      "tag": "0093_calendars",
+      "breakpoints": true
+    },
+    {
+      "idx": 94,
+      "version": "6",
+      "when": 1794392945611,
+      "tag": "0094_calendar-invitations",
+      "breakpoints": true
+    },
+    {
+      "idx": 95,
+      "version": "6",
+      "when": 1794393902515,
+      "tag": "0095_account-passkeys",
+      "breakpoints": true
+    },
+    {
+      "idx": 96,
+      "version": "6",
+      "when": 1795028632345,
+      "tag": "0096_inbox-or-trash",
+      "breakpoints": true
+    },
+    {
+      "idx": 97,
+      "version": "6",
+      "when": 1795030443846,
+      "tag": "0097_automations",
+      "breakpoints": true
+    },
+    {
+      "idx": 98,
+      "version": "6",
+      "when": 1795079697333,
+      "tag": "0098_signature-logo",
+      "breakpoints": true
+    },
+    {
+      "idx": 99,
+      "version": "6",
+      "when": 1795111554709,
+      "tag": "0099_list-unsubscribe",
+      "breakpoints": true
+    },
+    {
+      "idx": 100,
+      "version": "6",
+      "when": 1795761743048,
+      "tag": "0100_calendar-reply-round",
+      "breakpoints": true
+    },
+    {
+      "idx": 101,
+      "version": "6",
+      "when": 1795786016066,
+      "tag": "0101_conversation-rfc-child",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "name": "mailbox",
+  "displayName": "ReSynapse Mail",
+  "mobile": {
+    "scheme": "senlo"
+  },
+  "environments": {
+    "development": {
+      "legal": {
+        "operator": "",
+        "contactEmail": "",
+        "effectiveDate": "2026-10-31"
+      },
+      "auth": {
+        "trustedOrigins": [],
+        "publicSignupEnabled": false,
+        "publicMailDomain": "",
+        "operatorMailbox": "",
+        "turnstile": {
+          "siteKey": "1x00000000000000000000AA"
+        }
+      },
+      "url": "",
+      "d1DatabaseId": "00000000-0000-4000-8000-000000000000",
+      "email": {
+        "provider": "dev-mailbox",
+        "from": ""
+      },
+      "billing": {
+        "polarServer": "sandbox",
+        "products": {
+          "pro": ""
+        }
+      },
+      "domainServices": {
+        "accountId": "",
+        "purchaseEnabled": false,
+        "productId": ""
+      }
+    },
+    "production": {
+      "legal": {
+        "operator": "",
+        "contactEmail": "",
+        "effectiveDate": ""
+      },
+      "auth": {
+        "trustedOrigins": [],
+        "publicSignupEnabled": false,
+        "publicMailDomain": "",
+        "operatorMailbox": "",
+        "passkeyRpId": "",
+        "turnstile": {
+          "siteKey": ""
+        }
+      },
+      "url": "https://mail.example.test",
+      "redirectHosts": [],
+      "d1DatabaseId": "",
+      "aiGateway": "",
+      "email": {
+        "provider": "cloudflare",
+        "from": "noreply@example.test",
+        "recipients": "any"
+      },
+      "billing": {
+        "polarServer": "production",
+        "products": {
+          "pro": ""
+        }
+      },
+      "domainServices": {
+        "accountId": "",
+        "purchaseEnabled": false,
+        "productId": ""
+      },
+      "mailObjectEncryption": "lenient"
+    }
+  },
+  "mailDomain": "example.test",
+  "workspaceOwnerEmail": "owner@example.test",
+  "selfHost": true
+}

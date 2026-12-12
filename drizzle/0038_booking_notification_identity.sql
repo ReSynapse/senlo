@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX `booking_notification_logical_identity` ON `booking_notification` (`booking_id`,`kind`,`booking_revision`);

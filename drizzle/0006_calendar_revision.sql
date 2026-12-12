@@ -1,0 +1,1 @@
+ALTER TABLE `calendar_event` ADD `revision` integer DEFAULT 0 NOT NULL;

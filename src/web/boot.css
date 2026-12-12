@@ -1,0 +1,506 @@
+/*
+ * The boot screen (DESIGN.md "Loading"). index.html paints it before any script; the app's
+ * BootScreen renders the same stage, so the mark never moves at the hand-over. The motion:
+ * the R draws itself, then a signal runs along its bowl, fires at the junction and travels
+ * out to the nodes, over a slow aurora. `--boot-clock` (a negative delay) lets the app's
+ * screen continue the static one's timeline instead of restarting it.
+ * An external file because the CSP allows no inline style.
+ */
+html {
+  background: #070a12;
+  color: #f1f5fb;
+  color-scheme: dark;
+}
+html[data-theme="light"] {
+  background: #f3f6fa;
+  color: #0b1220;
+  color-scheme: light;
+}
+
+/* Stage: the mark sits at the exact centre; the caption hangs below it. */
+.boot-stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  margin: 0;
+}
+/* The static screen stays until the app renders a page or its own boot stage. The app
+   mounts a closed account-protection dialog first, so "empty" means "nothing but dialogs". */
+#boot {
+  display: none;
+}
+#app:empty + #boot {
+  display: grid;
+}
+@supports selector(:has(*)) {
+  #boot {
+    display: grid;
+  }
+  body:has(#app > :not(dialog)) #boot {
+    display: none;
+  }
+}
+.boot-emblem {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+}
+/* Two faint rings radiate from the junction each time it fires (39,31 on the 58 grid). */
+.boot-emblem::before,
+.boot-emblem::after {
+  content: "";
+  position: absolute;
+  left: calc(50% + 14.5px - 150px);
+  top: calc(50% + 2.9px - 150px);
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 1px solid rgb(23 214 234 / 45%);
+  opacity: 0;
+  pointer-events: none;
+}
+.boot-emblem::after {
+  border-color: rgb(108 55 255 / 45%);
+}
+html[data-theme="light"] .boot-emblem::before {
+  border-color: rgb(11 184 207 / 55%);
+}
+.boot-emblem .rs-mark {
+  position: relative;
+  overflow: visible;
+}
+.boot-aura {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 340px;
+  height: 340px;
+  margin: -170px 0 0 -170px;
+  pointer-events: none;
+}
+.boot-aura::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 20deg,
+    rgb(23 214 234 / 60%),
+    rgb(31 131 255 / 30%),
+    rgb(108 55 255 / 55%),
+    rgb(31 131 255 / 25%),
+    rgb(23 214 234 / 60%)
+  );
+  filter: blur(54px);
+  opacity: 0.42;
+}
+html[data-theme="light"] .boot-aura::before {
+  opacity: 0.2;
+}
+.boot-caption {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: calc(50% + 76px);
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+.boot-label {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: #8a93a3;
+}
+html[data-theme="light"] .boot-label {
+  color: #5d6676;
+}
+.boot-message p {
+  margin: 0;
+}
+
+/* The static mark's colours; the app's mark reads the same values from its tokens. */
+#boot .from {
+  stop-color: #17d6ea;
+}
+#boot .via {
+  stop-color: #1f83ff;
+}
+#boot .to {
+  stop-color: #6c37ff;
+}
+#boot .rs-mark-halo {
+  fill: #17d6ea;
+  opacity: 0.3;
+}
+#boot .rs-mark-core {
+  fill: #67f3ff;
+}
+html[data-theme="light"] #boot .from {
+  stop-color: #0bb8cf;
+}
+html[data-theme="light"] #boot .rs-mark-core {
+  fill: #17d6ea;
+}
+
+/* The signal is a short bright dash riding the R; hidden until the loop runs. */
+.boot-stage .rs-mark-signal path {
+  fill: none;
+  stroke: #effdff;
+  opacity: 0;
+}
+.boot-stage .rs-mark-signal path:nth-child(1) {
+  stroke-dasharray: 0.11 2;
+}
+.boot-stage .rs-mark-signal path:nth-child(2) {
+  stroke-dasharray: 0.16 2;
+}
+.boot-stage .rs-mark-signal path:nth-child(3) {
+  stroke-dasharray: 0.3 2;
+}
+/* Scale origins in the mark's own 58-unit grid: each node, and the junction. */
+.boot-stage .rs-mark-lines circle,
+.boot-stage .rs-mark-core,
+.boot-stage .rs-mark-halo {
+  transform-box: view-box;
+  transform-origin: 39px 31px;
+}
+.boot-stage .rs-mark-lines circle:nth-of-type(1) {
+  transform-origin: 20.5px 11px;
+}
+.boot-stage .rs-mark-lines circle:nth-of-type(2) {
+  transform-origin: 22.6px 47.4px;
+}
+.boot-stage .rs-mark-lines circle:nth-of-type(3) {
+  transform-origin: 52.8px 47.6px;
+}
+@media (forced-colors: active) {
+  .boot-aura,
+  .boot-stage .rs-mark-signal {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .boot-stage {
+    --c: var(--boot-clock, 0ms);
+    --loop: 2600ms;
+    --t0: 1400ms;
+    --ease: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  /* Intro: the strokes draw in order, the nodes pop, the speed lines slide in, the core lights. */
+  .boot-stage .rs-mark-lines > path:not(.rs-mark-speed) {
+    stroke-dasharray: 1 1;
+    animation: boot-draw 850ms var(--ease) var(--c) both;
+  }
+  .boot-stage .rs-mark-lines > path:nth-child(2) {
+    animation-delay: calc(var(--c) + 140ms);
+  }
+  .boot-stage .rs-mark-lines > path:nth-child(3) {
+    animation-delay: calc(var(--c) + 280ms);
+  }
+  .boot-stage .rs-mark-lines circle {
+    animation:
+      boot-pop 420ms ease-out calc(var(--c) + 520ms) both,
+      boot-node-late var(--loop) ease-out calc(var(--c) + var(--t0)) infinite;
+  }
+  .boot-stage .rs-mark-lines circle:nth-of-type(1) {
+    animation:
+      boot-pop 420ms ease-out calc(var(--c) + 520ms) both,
+      boot-node-first var(--loop) ease-out calc(var(--c) + var(--t0)) infinite;
+  }
+  .boot-stage .rs-mark-lines circle:nth-of-type(2) {
+    animation-delay: calc(var(--c) + 680ms), calc(var(--c) + var(--t0));
+  }
+  .boot-stage .rs-mark-lines circle:nth-of-type(3) {
+    animation-delay: calc(var(--c) + 840ms), calc(var(--c) + var(--t0));
+  }
+  .boot-stage .rs-mark-speed {
+    animation:
+      boot-slide 520ms ease-out calc(var(--c) + 640ms) both,
+      boot-stream var(--loop) var(--ease) calc(var(--c) + var(--t0)) infinite;
+  }
+  .boot-stage .rs-mark-core {
+    animation:
+      boot-pop 520ms ease-out calc(var(--c) + 1000ms) both,
+      boot-beat var(--loop) ease-out calc(var(--c) + var(--t0)) infinite;
+  }
+  .boot-stage .rs-mark-halo {
+    animation:
+      boot-halo-in 500ms ease-out calc(var(--c) + 1050ms) both,
+      boot-ripple var(--loop) ease-out calc(var(--c) + var(--t0)) infinite;
+  }
+  .boot-stage .rs-mark-signal path:nth-child(1) {
+    animation: boot-signal-in var(--loop) linear calc(var(--c) + var(--t0)) infinite;
+  }
+  .boot-stage .rs-mark-signal path:nth-child(2) {
+    animation: boot-signal-leg var(--loop) linear calc(var(--c) + var(--t0)) infinite;
+  }
+  .boot-stage .rs-mark-signal path:nth-child(3) {
+    animation: boot-signal-out var(--loop) linear calc(var(--c) + var(--t0)) infinite;
+  }
+  .boot-emblem::before {
+    animation: boot-ring var(--loop) cubic-bezier(0.2, 0.6, 0.3, 1) calc(var(--c) + var(--t0))
+      infinite;
+  }
+  .boot-emblem::after {
+    animation: boot-ring var(--loop) cubic-bezier(0.2, 0.6, 0.3, 1)
+      calc(var(--c) + var(--t0) + 260ms) infinite;
+  }
+  /* The aurora fades in, turns slowly and breathes. */
+  .boot-aura {
+    animation: boot-aura-in 1400ms ease-out var(--c) both;
+  }
+  .boot-aura::before {
+    animation:
+      boot-spin 18s linear var(--c) infinite,
+      boot-breathe calc(var(--loop) * 2) ease-in-out var(--c) infinite;
+  }
+  /* The label arrives once the mark is drawn; a soft light passes over it each loop. */
+  .boot-label {
+    background:
+      linear-gradient(100deg, transparent 40%, rgb(255 255 255 / 85%) 50%, transparent 60%) 0 0 /
+        250% 100% no-repeat,
+      linear-gradient(currentColor, currentColor);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation:
+      boot-label-in 600ms ease-out calc(var(--c) + 700ms) both,
+      boot-shine var(--loop) ease-in-out calc(var(--c) + var(--t0)) infinite;
+  }
+  html[data-theme="light"] .boot-label {
+    background-image:
+      linear-gradient(100deg, transparent 40%, rgb(11 184 207 / 90%) 50%, transparent 60%),
+      linear-gradient(currentColor, currentColor);
+  }
+}
+
+@keyframes boot-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes boot-pop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes boot-halo-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.3;
+  }
+}
+@keyframes boot-slide {
+  from {
+    transform: translateX(-8px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes boot-aura-in {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes boot-label-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes boot-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes boot-breathe {
+  0%,
+  100% {
+    scale: 0.9;
+  }
+  50% {
+    scale: 1.08;
+  }
+}
+/* One loop: lines push (0–30%), the signal crosses the bowl (0–34%), the junction fires
+   (36%), and the signal runs out along both legs to the lower nodes (36–62%). */
+@keyframes boot-stream {
+  0% {
+    translate: -3px 0;
+  }
+  30% {
+    translate: 0 0;
+  }
+  60%,
+  100% {
+    translate: -3px 0;
+  }
+}
+@keyframes boot-signal-in {
+  0% {
+    stroke-dashoffset: 0.11;
+    opacity: 0;
+  }
+  4%,
+  32% {
+    opacity: 1;
+  }
+  34% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+@keyframes boot-signal-leg {
+  0%,
+  35% {
+    stroke-dashoffset: -0.4;
+    opacity: 0;
+  }
+  38%,
+  58% {
+    opacity: 1;
+  }
+  62% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+@keyframes boot-signal-out {
+  0%,
+  35% {
+    stroke-dashoffset: 0.1;
+    opacity: 0;
+  }
+  38%,
+  58% {
+    opacity: 1;
+  }
+  62% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+@keyframes boot-beat {
+  0%,
+  32% {
+    scale: 1;
+  }
+  37% {
+    scale: 1.6;
+  }
+  52%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes boot-ripple {
+  0%,
+  33% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  37% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  85%,
+  100% {
+    transform: scale(3.6);
+    opacity: 0;
+  }
+}
+@keyframes boot-node-first {
+  0% {
+    scale: 1.35;
+  }
+  14%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes boot-node-late {
+  0%,
+  58% {
+    scale: 1;
+  }
+  64% {
+    scale: 1.4;
+  }
+  78%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes boot-shine {
+  0% {
+    background-position:
+      100% 0,
+      0 0;
+  }
+  70%,
+  100% {
+    background-position:
+      0% 0,
+      0 0;
+  }
+}
+@keyframes boot-ring {
+  0%,
+  35% {
+    transform: scale(0.06);
+    opacity: 0;
+  }
+  37% {
+    transform: scale(0.1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}

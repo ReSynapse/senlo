@@ -1,0 +1,21 @@
+{
+  "postalMimeVersion": "4.0.8",
+  "textEncodingVersion": "2.2.0",
+  "files": {
+    "dist/esm/address-parser.js": "8279bfb06a427feec9e4085a68ff213baec744159c7f332f4556ff9f0a369b1e",
+    "dist/esm/base64-decoder.js": "181b6f18e608145bf08552a64268117a0fe186e4a2fb70e16cf49731eb4f5b4a",
+    "dist/esm/base64-encoder.js": "c5a8fef3c1e36e279dabd9252431c627293339223cde4cf1f297e4ae959e7542",
+    "dist/esm/chunk-writer.js": "70f83ab21192161ca5689ec5ee750555080449bc997344b2e2fe6d56e570266a",
+    "dist/esm/decode-strings.js": "b70f2a1ee57fba0fab1cbe91456ccf32a292bc21db035165f2a71a784288cddc",
+    "dist/esm/html-entities.js": "3138b25bb37aa61fec498d5a2b9e87b553533be9d7bdd58d641976be85444b98",
+    "dist/esm/mime-node.js": "58f226581c65e4d3a1af8e10c1edaf6f33e729f2143c398e5cb0408a87fe7be2",
+    "dist/esm/pass-through-decoder.js": "2c36bc1a6525a676857b656d9c6550e8c2d6c7293e9f4c90559d0b91b8a0d369",
+    "dist/esm/postal-mime.js": "08d48009c2bf3dec81c22186d1f49bb4ec5db0d648e0cee85e4533d6a1a703b1",
+    "dist/esm/qp-decoder.js": "aebc33a1c967193c69081ecc0b4287ae359e84dc6ae4c7084ed844e9e12f45ae",
+    "dist/esm/text-format.js": "44a925dc8c75616d04a196c5604635707329fab0679592f273076e34c9189ceb",
+    "dist/esm/types.js": "998d7c00281cb6bff781ddee622e99154e099fbbf4323fe9ef9133e322497dc4",
+    "package.json": "e8dbe152850bfe18eac1c69cb5651ce2a3e5efd1bcc69826664df3b304e76897",
+    "dist/esm/package.json": "c366c8924e786646a7e69185092cddccd3953667e8476f584ebbcc548b632690",
+    "LICENSE.txt": "831ad54932cb62a1fe0827ae7218a213875f1ddbd629c6432860928ba1c5234d"
+  }
+}

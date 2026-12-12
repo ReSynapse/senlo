@@ -1,0 +1,1 @@
+ALTER TABLE `mail` ADD `list_unsubscribe` text;

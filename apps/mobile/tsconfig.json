@@ -1,0 +1,22 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    // src/core imports siblings with explicit .ts extensions.
+    "allowImportingTsExtensions": true,
+    // Typecheck src/core against this app's dependencies, mirroring Metro's
+    // resolver (metro.config.js), not the copies in the repository root.
+    "paths": {
+      "@noble/hashes/*": ["./node_modules/@noble/hashes/*"],
+      "qrcode-generator": ["./node_modules/qrcode-generator"],
+      "postal-mime": ["./node_modules/postal-mime"],
+      "html-to-text": ["./node_modules/@types/html-to-text"],
+      "zod": ["./node_modules/zod"],
+      "@js-temporal/polyfill": ["./node_modules/@js-temporal/polyfill"],
+      "@preact/signals-core": ["./node_modules/@preact/signals-core"],
+      "@tanstack/query-core": ["./node_modules/@tanstack/query-core"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx", "../../src/core/**/*.ts"]
+}

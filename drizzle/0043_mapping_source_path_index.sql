@@ -1,0 +1,1 @@
+CREATE INDEX `source_file_owned_path` ON `mail_source_file` (`organization_id`,`job_id`,`state`,`path`);

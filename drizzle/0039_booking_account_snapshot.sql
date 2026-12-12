@@ -1,0 +1,1 @@
+ALTER TABLE `booking_record` ADD `account_email` text DEFAULT '' NOT NULL;

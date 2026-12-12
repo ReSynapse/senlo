@@ -1,0 +1,1 @@
+CREATE INDEX `mail_local_parent` ON `mail` (`organization_id`,`mailbox_id`,`reply_to_id`);
